@@ -1,0 +1,7 @@
+pytest==8.3.2
+requests==2.32.3
+jsonschema==4.23.0
+allure-pytest==2.13.5
+faker==26.0.0
+pytest-xdist==3.6.1
+pytest-timeout==2.3.1

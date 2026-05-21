@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Transaction",
+  "description": "ClearCore GET /api/v1/transactions/{id} response schema",
+  "type": "object",
+  "required": ["transactionId", "status", "amount", "currency"],
+  "properties": {
+    "transactionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "AUTHORIZED",
+        "CAPTURED",
+        "SETTLED",
+        "REVERSED",
+        "REFUNDED",
+        "PARTIALLY_REFUNDED",
+        "DECLINED",
+        "FAILED",
+        "VOIDED",
+        "CANCELLED"
+      ]
+    },
+    "amount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "capturedAmount": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "refundedAmount": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3,
+      "pattern": "^[A-Z]{3}$"
+    },
+    "responseCode": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 2
+    },
+    "authorizationCode": {
+      "type": ["string", "null"]
+    },
+    "merchantId": {
+      "type": "string"
+    },
+    "maskedCardNumber": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}
